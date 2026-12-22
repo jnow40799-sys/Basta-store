@@ -5,7 +5,7 @@ export default function Home() {
   const [products,setProducts] = useState([]);
   const [loading,setLoading] = useState(true);
   const [search,setSearch] = useState("");
-  useEffect(()=>{ fetch("/api/products").then(r=>r.ok?r.json():[]).then(d=>setProducts(Array.isArray(d)?d:[])).catch(()=>setProducts([])).finally(()=>setLoading(false)); },[]);
+  useEffect(()=>{ fetch("/api/products", { cache: "no-store" }).then(r=>r.ok?r.json():[]).then(d=>setProducts(Array.isArray(d)?d:[])).catch(()=>setProducts([])).finally(()=>setLoading(false)); },[]);
   const shown=products.filter(p=>(p.name||"").toLowerCase().includes(search.toLowerCase()));
   function order(p){
     const msg=`السلام علیکم، مجھے یہ بیگ آرڈر کرنا ہے: ${p.name}، قیمت: Rs ${p.price_pkr}`;
