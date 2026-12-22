@@ -1,9 +1,23 @@
-
 import "./globals.css";
 
 export const metadata = {
   title: "Basta Store",
-  description: "بستا بیگ اسٹور - خریدیں اور فروخت کریں"
+  description: "بستا بیگ اسٹور - خریدیں اور فروخت کریں",
+  manifest: "/manifest.webmanifest",
+  themeColor: "#111827",
+  appleWebApp: {
+    capable: true,
+    title: "Basta Store",
+    statusBarStyle: "default"
+  },
+  icons: {
+    icon: "/basta-icon.svg",
+    apple: "/basta-icon.svg"
+  }
+};
+
+export const viewport = {
+  themeColor: "#111827"
 };
 
 export default function RootLayout({ children }) {
