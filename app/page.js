@@ -12,7 +12,7 @@ export default function Home() {
     window.open("https://wa.me/923194513547?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
   }
   return <main dir="rtl">
-    <header className="hero"><div className="wrap"><div className="brand">بستا <span>بیگ اسٹور</span></div><p>آپ کے پسندیدہ بیگز، ایک ہی جگہ</p><a className="adminLink" href="/admin">ایڈمن پینل</a></div></header>
+    <header className="hero"><div className="wrap"><div className="brand">بستا <span>بیگ اسٹور</span></div><p>آپ کے پسندیدہ بیگز، ایک ہی جگہ</p><nav className="storeLinks"><a className="adminLink" href="/seller">بیگ فروخت کریں</a><a className="adminLink" href="/admin">ایڈمن پینل</a></nav></div></header>
     <section className="wrap content"><div className="intro"><div><small>خوش آمدید</small><h1>اپنا پسندیدہ بیگ تلاش کریں</h1><p>تصاویر دیکھیں، قیمت معلوم کریں اور واٹس ایپ پر آرڈر کریں۔</p></div><div className="bagEmoji">👜</div></div>
     <input className="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="بیگ تلاش کریں..." />
     <h2 className="sectionTitle">دستیاب بیگز</h2>
