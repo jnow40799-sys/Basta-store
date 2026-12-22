@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Basta Store",
+  "short_name": "Basta Store",
+  "description": "بستا بیگ اسٹور - خریدیں اور فروخت کریں",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/basta-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
