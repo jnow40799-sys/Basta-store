@@ -14,6 +14,6 @@ export async function POST(req){
   const blob=await put("products/"+Date.now()+"-"+image.name.replace(/[^a-zA-Z0-9._-]/g,"_"),image,{access:"public",addRandomSuffix:true});
   const sql=neon(process.env.DATABASE_URL);
   const rows=await sql`INSERT INTO products (name,description,price_pkr,image_url,status,category,stock,compare_at_price,featured) VALUES (${name},${description},${price},${blob.url},'approved',${category},${stock},${compare>price?compare:null},${featured}) RETURNING id`;
-  return NextResponse.json({ok:true,id:rows[0].id});
+  return NextResponse.json({ok:true,id:rows[0].id,product:rows[0]});
  }catch(e){return NextResponse.json({error:"بیگ اپلوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"},{status:500});}
 }
