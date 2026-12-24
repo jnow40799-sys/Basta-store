@@ -13,7 +13,7 @@ export async function POST(req){
   if(image.size>8*1024*1024) return NextResponse.json({error:"تصویر 8MB سے کم ہونی چاہیے۔"},{status:400});
   const blob=await put("products/"+Date.now()+"-"+image.name.replace(/[^a-zA-Z0-9._-]/g,"_"),image,{access:"public",addRandomSuffix:true});
   const sql=neon(process.env.DATABASE_URL);
-  const rows=await sql`INSERT INTO products (name,description,price_pkr,image_url,status,category,stock,compare_at_price,featured) VALUES (${name},${description},${price},${blob.url},'approved',${category},${stock},${compare>price?compare:null},${featured}) RETURNING id`;
+  const rows=await sql`INSERT INTO products (name,description,price_pkr,image_url,status,category,stock,compare_at_price,featured) VALUES (${name},${description},${price},${blob.url},'approved',${category},${stock},${compare>price?compare:null},${featured}) RETURNING id,name,description,price_pkr,image_url,category,stock,compare_at_price,featured,created_at`;
   return NextResponse.json({ok:true,id:rows[0].id,product:rows[0]});
  }catch(e){return NextResponse.json({error:"بیگ اپلوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"},{status:500});}
 }
