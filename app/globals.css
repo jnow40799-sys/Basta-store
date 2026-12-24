@@ -16,3 +16,22 @@
 @media(max-width:600px){.topActions{gap:5px;flex-wrap:wrap;justify-content:flex-end}.settingsButton{padding:8px}.settingsButton span{display:none}.shopModal{padding:16px}.cartRow{font-size:13px}}
 
 .ordersAdmin form{display:grid;gap:12px;margin:20px 0}.ordersAdmin select{display:block;width:100%;margin:10px 0;padding:10px;border:1px solid #d5ded7;border-radius:9px;background:#fff;color:#20372a}.orderAdminList{display:grid;gap:13px;margin-top:18px}.orderAdminList article{border:1px solid #e0e8e2;border-radius:12px;padding:14px;background:#fbfdfb}.orderAdminList h3{margin:9px 0}.orderAdminList p{line-height:1.7;margin:5px 0;color:#53645a}.orderAdminHead{display:flex;justify-content:space-between;gap:10px;align-items:center}.orderAdminHead small{color:#77847b}.orderAdminList a{display:inline-block;color:#17633f;margin-top:8px}.returnAdmin{background:#fff4dc;color:#74521a!important;padding:8px;border-radius:8px}
+
+
+/* Secure quick product publishing */
+.quickAddButton{position:fixed;z-index:65;left:50%;transform:translateX(-50%);bottom:22px;width:62px;height:62px;border:4px solid #f5f7f5;border-radius:50%;background:linear-gradient(145deg,#20a45f,#0d5a35);color:#fff;font-size:39px;line-height:1;box-shadow:0 7px 24px #082b1c55;cursor:pointer;display:grid;place-items:center}
+.quickAddButton:active{transform:translateX(-50%) scale(.96)}
+.quickUploadShade{position:fixed;inset:0;z-index:90;background:#06170fc4;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.quickUploadPanel{width:min(540px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 16px 16px;padding:20px;color:#1c2a22;box-shadow:0 -12px 50px #0004}
+.quickUploadPanel .settingsHead{position:sticky;top:-20px;background:#fff;padding:4px 0 14px;z-index:1;margin-bottom:10px}
+.quickUploadPanel .checkoutForm{gap:11px;margin-top:10px}
+.quickUploadPanel .checkoutForm input,.quickUploadPanel .checkoutForm textarea,.quickUploadPanel .checkoutForm select{width:100%;padding:13px;border:1px solid #d5ded7;border-radius:10px;background:#fff;color:#20372a;font:inherit}
+.quickUploadPanel .checkoutForm textarea{min-height:76px}
+.quickUploadPanel .checkoutForm button{border:0;border-radius:11px;background:#16834b;color:#fff;padding:15px;font:inherit;font-weight:800}
+.quickImagePicker{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border:1px dashed #16834b;border-radius:12px;background:#f1f8f3;color:#145b38;font-weight:800;cursor:pointer}
+.quickImagePicker input{max-width:190px;padding:0!important;border:0!important;background:transparent!important}
+.quickUploadPreview{width:100%;max-height:190px;object-fit:contain;background:#f2f6f3;border-radius:12px}
+.quickFeatured{display:flex;align-items:center;gap:9px;color:#244232;font-weight:700}
+.quickFeatured input{width:18px!important;height:18px}
+.quickUploadMessage{padding:11px;border-radius:10px;background:#e8f4ec;color:#145b38;font-weight:700;line-height:1.6}
+@media(max-width:560px){.quickAddButton{bottom:18px;width:58px;height:58px}.quickUploadPanel{padding:16px}.quickUploadShade{padding:8px}}
