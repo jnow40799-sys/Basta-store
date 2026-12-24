@@ -2,6 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 export const runtime="nodejs";
 export async function POST(req){
+ let sql,customerId=null,changed=[];
  try{
   if(!process.env.DATABASE_URL) return NextResponse.json({error:"Store is temporarily unavailable."},{status:503});
   const body=await req.json();
@@ -10,20 +11,28 @@ export async function POST(req){
   if(!name||phone.length<10||!city||!address||!items.length||items.length>20) return NextResponse.json({error:"نام، درست فون نمبر، شہر، مکمل پتہ اور مصنوعات منتخب کریں۔"},{status:400});
   const clean=items.map(x=>({product_id:Number(x.id),quantity:Math.max(1,Math.min(20,Math.floor(Number(x.quantity)||1)))}));
   if(clean.some(x=>!Number.isInteger(x.product_id)||x.product_id<1)) return NextResponse.json({error:"Invalid product."},{status:400});
-  const sql=neon(process.env.DATABASE_URL);
+  sql=neon(process.env.DATABASE_URL);
+  const checks=await sql`SELECT id,stock FROM products WHERE id = ANY(${clean.map(x=>x.product_id)}::bigint[]) AND status='approved'`;
+  if(checks.length!==clean.length||clean.some(x=>!checks.find(p=>Number(p.id)===x.product_id)||Number(checks.find(p=>Number(p.id)===x.product_id).stock)<x.quantity)) return NextResponse.json({error:"کسی پروڈکٹ کا اسٹاک ختم یا ناکافی ہے۔ براہ کرم کارٹ دوبارہ چیک کریں۔"},{status:409});
   const orderNumber="BS-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
   const customers=await sql`INSERT INTO customers(name,phone) VALUES(${name},${phone}) RETURNING id`;
-  const customerId=customers[0].id;
+  customerId=customers[0].id;
   const inserted=[];
   for(const item of clean){
    const updated=await sql`UPDATE products SET stock=stock-${item.quantity} WHERE id=${item.product_id} AND status='approved' AND stock>=${item.quantity} RETURNING id,price_pkr,name`;
-   if(!updated.length) return NextResponse.json({error:"کسی پروڈکٹ کا اسٹاک ختم یا ناکافی ہے۔ براہ کرم کارٹ دوبارہ چیک کریں۔",orderNumber:null},{status:409});
+   if(!updated.length) throw new Error("STOCK_CHANGED");
+   changed.push(item);
    const p=updated[0];
    const rows=await sql`INSERT INTO orders(customer_id,product_id,quantity,unit_price_pkr,status,customer_note,order_number,delivery_city,delivery_address) VALUES(${customerId},${p.id},${item.quantity},${p.price_pkr},'new','',${orderNumber},${city},${address}) RETURNING id`;
    inserted.push({id:rows[0].id,name:p.name,quantity:item.quantity,price:Number(p.price_pkr)});
   }
   return NextResponse.json({ok:true,orderNumber,items:inserted});
- }catch(e){return NextResponse.json({error:"آرڈر محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"},{status:500});}
+ }catch(e){
+  if(sql&&customerId!==null){
+   try{for(const item of changed) await sql`UPDATE products SET stock=stock+${item.quantity} WHERE id=${item.product_id}`;await sql`DELETE FROM orders WHERE customer_id=${customerId} AND status='new'`;await sql`DELETE FROM customers WHERE id=${customerId}`;}catch{}
+  }
+  return NextResponse.json({error:e.message==="STOCK_CHANGED"?"اس پروڈکٹ کا اسٹاک ابھی تبدیل ہوا ہے۔ کارٹ دوبارہ چیک کریں۔":"آرڈر محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"},{status:e.message==="STOCK_CHANGED"?409:500});
+ }
 }
 export async function GET(req){
  try{
@@ -37,11 +46,9 @@ export async function GET(req){
 export async function PATCH(req){
  try{
   if(!process.env.ADMIN_SETUP_KEY||req.headers.get("x-admin-key")!==process.env.ADMIN_SETUP_KEY) return NextResponse.json({error:"Unauthorized"},{status:401});
-  const {id,status}=await req.json();
-  const allowed=["new","confirmed","shipped","delivered","cancelled"];
+  const {id,status}=await req.json();const allowed=["new","confirmed","shipped","delivered","cancelled"];
   if(!Number.isInteger(Number(id))||!allowed.includes(status)) return NextResponse.json({error:"Invalid update"},{status:400});
-  const sql=neon(process.env.DATABASE_URL);
-  await sql`UPDATE orders SET status=${status},updated_at=now() WHERE id=${Number(id)}`;
+  const sql=neon(process.env.DATABASE_URL);await sql`UPDATE orders SET status=${status},updated_at=now() WHERE id=${Number(id)}`;
   return NextResponse.json({ok:true});
  }catch{return NextResponse.json({error:"Update failed"},{status:500});}
 }
