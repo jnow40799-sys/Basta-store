@@ -39,7 +39,7 @@ export async function GET(req){
   const key=req.headers.get("x-admin-key");
   if(!process.env.ADMIN_SETUP_KEY||key!==process.env.ADMIN_SETUP_KEY) return NextResponse.json({error:"Unauthorized"},{status:401});
   const sql=neon(process.env.DATABASE_URL);
-  const rows=await sql`SELECT o.id,o.order_number,o.quantity,o.unit_price_pkr,o.status,o.delivery_city,o.delivery_address,o.created_at,c.name AS customer_name,c.phone,p.name AS product_name FROM orders o LEFT JOIN customers c ON c.id=o.customer_id LEFT JOIN products p ON p.id=o.product_id ORDER BY o.created_at DESC LIMIT 200`;
+  const rows=await sql`SELECT o.id,o.order_number,o.quantity,o.unit_price_pkr,o.status,o.delivery_city,o.delivery_address,o.return_requested,o.return_note,o.created_at,c.name AS customer_name,c.phone,p.name AS product_name FROM orders o LEFT JOIN customers c ON c.id=o.customer_id LEFT JOIN products p ON p.id=o.product_id ORDER BY o.created_at DESC LIMIT 200`;
   return NextResponse.json(rows);
  }catch{return NextResponse.json({error:"Orders unavailable"},{status:500});}
 }
