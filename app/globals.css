@@ -35,3 +35,85 @@
 .quickFeatured input{width:18px!important;height:18px}
 .quickUploadMessage{padding:11px;border-radius:10px;background:#e8f4ec;color:#145b38;font-weight:700;line-height:1.6}
 @media(max-width:560px){.quickAddButton{bottom:18px;width:58px;height:58px}.quickUploadPanel{padding:16px}.quickUploadShade{padding:8px}}
+
+
+/* Basta Store premium shopping-home refresh */
+.hero{
+  background:
+    radial-gradient(circle at 88% 18%,rgba(190,232,201,.18) 0 9%,transparent 9.5%),
+    radial-gradient(circle at 8% 95%,rgba(190,232,201,.12) 0 15%,transparent 15.5%),
+    linear-gradient(125deg,#08291d 0%,#0d4930 52%,#176b43 100%);
+  padding:22px 18px 25px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:250px;height:250px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  right:-95px;bottom:-155px;
+  box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 52px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.content{padding-top:22px}
+.intro{
+  position:relative;
+  min-height:245px;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:25px;
+  padding:clamp(24px,5vw,48px);
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 86% 50%,rgba(212,245,222,.22),transparent 34%),
+    linear-gradient(112deg,#0b3b28 0%,#12623c 62%,#21804e 100%);
+  box-shadow:0 18px 42px rgba(13,69,42,.17);
+}
+.intro:before,.intro:after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+.intro:before{width:260px;height:260px;right:5%;top:-115px;border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
+.intro:after{width:145px;height:145px;right:18%;bottom:-105px;background:rgba(255,255,255,.07)}
+.intro>div:first-child{max-width:650px;position:relative;z-index:2}
+.intro small{display:inline-flex;align-items:center;gap:7px;color:#d4f3dd;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.2px}
+.intro h1{font-size:clamp(28px,5vw,48px);line-height:1.22;letter-spacing:-.5px;margin:17px 0 12px;color:#fff;max-width:620px}
+.intro p{font-size:clamp(14px,2vw,17px);line-height:1.8;color:#e0f3e6;max-width:510px}
+.bagEmoji{
+  font-size:clamp(76px,11vw,126px);
+  padding:15px 28px;
+  margin-inline-start:16px;
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.07));
+  border:1px solid rgba(255,255,255,.22);
+  filter:drop-shadow(0 16px 18px rgba(0,0,0,.16));
+  transform:rotate(-7deg);
+}
+.search{border:1px solid #dce7df;border-radius:15px;min-height:54px;padding:16px 19px;box-shadow:0 5px 20px rgba(16,61,37,.045);margin:20px 0 18px}
+.categoryBar{padding:5px 0 20px;gap:10px}
+.categoryBar button{padding:10px 17px;border-color:#dce7df;font-weight:700;transition:all .18s}
+.categoryBar button.active{background:#145b38;box-shadow:0 5px 12px rgba(20,91,56,.16)}
+.sectionTitle{font-size:clamp(21px,3vw,27px);margin:12px 0 18px;color:#153e29}
+.grid{gap:20px}
+.product{border:1px solid #e6ece7;border-radius:19px;box-shadow:0 8px 25px rgba(20,60,36,.055);transition:transform .2s,box-shadow .2s}
+.product:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,60,36,.11)}
+.productImageButton{height:215px;background:linear-gradient(145deg,#f4f8f5,#e8f0ea)}
+.productImageButton img{transition:transform .35s}
+.productInfo{padding:16px}
+.productInfo h3{font-size:17px;color:#1b3325}
+.productInfo strong{font-size:20px;color:#12633b}
+.productInfo button{border-radius:11px;box-shadow:0 5px 12px rgba(22,131,75,.12)}
+.productInfo .secondaryOrder{box-shadow:none}
+.returnPolicy{border-radius:19px;box-shadow:0 8px 25px rgba(20,60,36,.045)}
+footer{background:linear-gradient(120deg,#08291d,#145b38)}
+@media(max-width:650px){
+ .hero{padding:17px 14px 20px}
+ .intro{min-height:210px;padding:22px 19px;border-radius:20px}
+ .intro h1{font-size:29px;max-width:72%}
+ .intro p{max-width:72%;font-size:13px}
+ .bagEmoji{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-8deg);font-size:56px;padding:12px;border-radius:20px}
+ .intro:before{right:-105px;top:-70px}
+ .productImageButton{height:165px}
+ .grid{gap:12px}
+}
+@media(min-width:651px) and (max-width:900px){.intro{min-height:220px}.bagEmoji{font-size:82px}}
