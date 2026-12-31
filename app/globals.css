@@ -117,3 +117,101 @@ footer{background:linear-gradient(120deg,#08291d,#145b38)}
  .grid{gap:12px}
 }
 @media(min-width:651px) and (max-width:900px){.intro{min-height:220px}.bagEmoji{font-size:82px}}
+
+
+/* 2026 Basta Store premium storefront */
+.hero{padding:20px 18px 24px;background:linear-gradient(118deg,#071f17 0%,#0b3926 48%,#145b38 100%);border-bottom:1px solid rgba(255,255,255,.1)}
+.brandLockup{display:flex;align-items:center;gap:11px}
+.brandMark{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#e8c77d,#b98a3c);color:#14291d;font-size:27px;font-weight:950;box-shadow:0 7px 18px #0003;border:1px solid #f6e1a8}
+.brandCaption{font-size:11px!important;letter-spacing:.5px;color:#c8e5d1!important;margin:3px 0 0!important}
+.brand{font-size:28px;letter-spacing:-.6px}
+.storeLinks{gap:9px}
+.storeLinks a{margin-top:16px;padding:8px 13px;border-radius:999px;background:#ffffff12;border-color:#ffffff25;font-size:12px;font-weight:700;transition:background .2s}
+.storeLinks a:hover{background:#ffffff24}
+.topActions{gap:8px}
+.settingsButton{border-radius:999px;background:#ffffff12;border-color:#ffffff28}
+.content{padding-top:26px}
+.intro{min-height:330px;padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:18px;align-items:center;background:radial-gradient(ellipse at 78% 48%,rgba(212,245,222,.15),transparent 31%),linear-gradient(115deg,#0a3524 0%,#115c39 57%,#1c7549 100%);border:1px solid #ffffff14;box-shadow:0 22px 55px rgba(9,58,34,.18)}
+.introCopy{max-width:660px}
+.intro small{font-size:12px;letter-spacing:.2px}
+.liveDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c4e6a9;box-shadow:0 0 0 4px #c4e6a922}
+.intro h1{font-size:clamp(30px,5vw,50px);line-height:1.28;max-width:600px;margin:18px 0 12px}
+.intro p{max-width:500px;font-size:16px}
+.heroActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:23px}
+.heroShopButton,.heroWhatsApp{display:inline-flex;align-items:center;justify-content:center;gap:13px;text-decoration:none;border-radius:12px;padding:13px 19px;font-size:14px;font-weight:800;transition:transform .2s,background .2s}
+.heroShopButton{background:#f1d18b;color:#1c3425;box-shadow:0 8px 18px #061e1430}
+.heroShopButton:hover,.heroWhatsApp:hover{transform:translateY(-2px)}
+.heroShopButton span{font-size:18px}
+.heroWhatsApp{border:1px solid #ffffff65;color:#fff;background:#ffffff0c}
+.heroMeta{display:flex;flex-wrap:wrap;gap:15px;margin-top:23px;color:#d6ecdd;font-size:11px;font-weight:700}
+.heroVisual{height:245px;position:relative;display:grid;place-items:center;isolation:isolate}
+.heroGlow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#d5eddb2e 0%,#d5eddb08 62%,transparent 70%);border:1px solid #ffffff20;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}
+.heroBag{position:relative;z-index:2;transform:rotate(-8deg);filter:drop-shadow(0 18px 17px #061c1266)}
+.bagHandle{width:82px;height:60px;border:9px solid #d6b16b;border-bottom:0;border-radius:45px 45px 0 0;margin:0 auto -3px}
+.bagBody{width:150px;height:150px;border-radius:20px 20px 30px 30px;background:linear-gradient(145deg,#e7c47b,#a97832);border:2px solid #f4dfae;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#173522;box-shadow:inset 9px 7px 18px #fff3,inset -9px -10px 18px #70481633}
+.bagBody span{font-size:65px;font-weight:950;line-height:1}
+.bagBody small{font-size:10px;font-weight:900;letter-spacing:3px;margin-top:4px}
+.heroFloating{position:absolute;z-index:3;padding:9px 12px;border-radius:8px;background:#f8f4e9;color:#25412e;font-size:9px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 20px #061c1230}
+.heroFloatingTop{top:18px;right:2px;transform:rotate(5deg)}
+.heroFloatingBottom{bottom:15px;left:0;transform:rotate(-5deg);background:#174d32;color:#e4f2e7;border:1px solid #ffffff2b}
+.heroSeal{position:absolute;right:18%;bottom:20px;z-index:4;width:52px;height:52px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#f2d38f;color:#24412d;border:3px double #a97b39;font-size:19px;font-weight:950;line-height:1}
+.heroSeal small{font-size:6px!important;letter-spacing:1px;color:#24412d!important;background:none!important;border:0!important;padding:0!important}
+.trustStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 23px}
+.trustStrip>div{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e6ece7;border-radius:15px;padding:14px 16px;box-shadow:0 7px 20px #153b2407}
+.trustIcon{flex:0 0 37px;width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#edf6ef;color:#17633f;font-size:19px;font-weight:900}
+.trustStrip b,.trustStrip small{display:block}
+.trustStrip b{font-size:13px;color:#193d29}
+.trustStrip small{font-size:10px;color:#7b897f;margin-top:3px}
+.search{margin:9px 0 18px;min-height:56px;border-radius:14px}
+.sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px}
+.sectionTitle small{font-size:10px;letter-spacing:1.5px;color:#9aab9e;font-weight:800}
+.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:19px}
+.product{border-radius:18px}
+.productImageButton{height:225px}
+.productInfo{padding:16px}
+.productInfo h3{font-size:16px;line-height:1.5}
+.productInfo strong{font-size:21px}
+.productInfo>button{min-height:43px}
+.returnPolicy{margin-top:34px}
+@media(max-width:700px){
+ .hero{padding:15px 13px 18px}
+ .brandMark{width:40px;height:40px;border-radius:13px;font-size:23px}
+ .brand{font-size:24px}
+ .brandCaption{font-size:9px!important}
+ .storeLinks{gap:6px}
+ .storeLinks a{font-size:11px;padding:7px 10px}
+ .intro{min-height:0;grid-template-columns:minmax(0,1fr) 112px;gap:4px;padding:22px 17px;border-radius:20px}
+ .intro h1{font-size:27px;max-width:none;margin:14px 0 9px}
+ .intro p{font-size:12px;line-height:1.7;max-width:none}
+ .heroActions{gap:7px;margin-top:16px}
+ .heroShopButton,.heroWhatsApp{font-size:11px;padding:11px 12px;border-radius:10px}
+ .heroMeta{gap:8px;font-size:9px;margin-top:15px}
+ .heroVisual{height:175px;transform:scale(.82);transform-origin:center}
+ .heroGlow{width:165px;height:165px}
+ .bagHandle{width:62px;height:46px;border-width:7px}
+ .bagBody{width:112px;height:115px;border-radius:15px 15px 23px 23px}
+ .bagBody span{font-size:50px}
+ .heroFloating{font-size:7px;padding:7px 8px}
+ .heroFloatingTop{top:3px;right:-13px}
+ .heroFloatingBottom{bottom:0;left:-18px}
+ .heroSeal{right:2%;bottom:2px;width:42px;height:42px}
+ .trustStrip{gap:7px;margin:12px 0 18px}
+ .trustStrip>div{padding:10px 7px;gap:6px;align-items:flex-start}
+ .trustIcon{width:29px;height:29px;flex-basis:29px;font-size:15px;border-radius:9px}
+ .trustStrip b{font-size:10px}
+ .trustStrip small{font-size:8px;line-height:1.4}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .productImageButton{height:155px}
+ .productInfo{padding:10px}
+ .productInfo h3{font-size:13px}
+ .productInfo strong{font-size:16px}
+ .productInfo button{font-size:11px;padding:10px 7px}
+ .sectionTitle small{font-size:8px}
+}
+@media(max-width:380px){
+ .intro{grid-template-columns:minmax(0,1fr) 88px}
+ .heroVisual{transform:scale(.68)}
+ .intro h1{font-size:24px}
+ .heroMeta{font-size:8px}
+ .trustStrip>div{flex-direction:column;align-items:center;text-align:center}
+}
